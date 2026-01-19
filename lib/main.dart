@@ -57,12 +57,10 @@ class _SignInScreenState extends State<SignInScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
 
-    // Simulate a network call for demo purposes
     await Future.delayed(const Duration(seconds: 1));
 
     setState(() => _loading = false);
 
-    // In a real app you'd call your auth service here. For now show a SnackBar
     ScaffoldMessenger.of(
       // ignore: use_build_context_synchronously
       context,
@@ -78,7 +76,10 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign In')),
+      appBar: AppBar(
+        title: const Text('Sign In'),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
@@ -118,6 +119,14 @@ class _SignInScreenState extends State<SignInScreen> {
                       ),
                       const SizedBox(height: 20),
                       ElevatedButton(
+                        style: ButtonStyle(
+                          backgroundColor: WidgetStateProperty.all(
+                          Theme.of(context).colorScheme.primary,
+                          ),
+                          foregroundColor: WidgetStateProperty.all(
+                          Theme.of(context).colorScheme.onPrimary,
+                          ),
+                        ),
                         onPressed: _loading ? null : _submit,
                         child: _loading
                             ? const SizedBox(
@@ -132,7 +141,6 @@ class _SignInScreenState extends State<SignInScreen> {
                       const SizedBox(height: 8),
                       TextButton(
                         onPressed: () {
-                          // Placeholder for forgot password flow
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Forgot password tapped'),
